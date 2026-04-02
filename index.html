@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BuiltFlow 360</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <div class="logo">🏗️ BuiltFlow 360</div>
+      <button class="btn" onclick="toggleDark()">🌙 Dark Mode</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="hero" id="hero">
+      <h1>BuiltFlow 360</h1>
+      <p>Construction Management Made Simple</p>
+      <p>Inventory • Payments • Projects • Real-time Tracking</p>
+      <button class="btn" onclick="showLogin()">🚀 Get Started</button>
+    </section>
+
+    <section id="login" class="hidden">
+      <div class="form-container">
+        <h2>Login</h2>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <input type="password" id="password" placeholder="password">
+        </div>
+        <button class="btn" onclick="doLogin()">Login</button>
+        <div class="roles">
+          <div class="role-btn" onclick="setRole('engineer')">🏗️ Site Engineer</div>
+          <div class="role-btn" onclick="setRole('accountant')">💼 Accountant</div>
+          <div class="role-btn" onclick="setRole('manager')">👷 Manager</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div style="display: flex; justify-content: space-between;">
+        <h1>Dashboard <span id="role-display"></span></h1>
+        <button class="btn" onclick="logout()">Logout</button>
+      </div>
+      
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-number" id="materials">1,247</div>
+          Total Materials
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="invoices">₹4.2L</div>
+          Pending Payments
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="lowstock">3</div>
+          Low Stock Items
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="projects">7</div>
+          Active Projects
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Quantity</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="data-table">
+          <tr><td>Cement Bags</td><td>245</td><td><span class="status-low">Low</span></td><td><button class="btn" onclick="editItem(1)">Edit</button></td></tr>
+          <tr><td>Steel Bars</td><td>1,200</td><td><span class="status-ok">OK</span></td><td><button class="btn" onclick="editItem(2)">Edit</button></td></tr>
+          <tr><td>Sand</td><td>15 tons</td><td><span class="status-low">Low</span></td><td><button class="btn" onclick="editItem(3)">Edit</button></td></tr>
+        </tbody>
+      </table>
+      <button class="btn" onclick="addNewItem()">+ Add Item</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
